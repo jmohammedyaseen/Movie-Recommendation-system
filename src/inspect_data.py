@@ -2,6 +2,8 @@ import pandas as pd
 
 from pathlib import Path
 
+from sklearn.feature_extraction.text import TfidfVectorizer
+
 path_way = Path(__file__).resolve().parents[1]
 
 movies = pd.read_csv(path_way/"data/movies.csv")
@@ -130,3 +132,7 @@ movies["tags"] = (
 )
 
 print(movies[["title", "tags"]].head(2))
+tfidf = TfidfVectorizer(
+    max_features=5000,
+    stop_words="english"
+)
