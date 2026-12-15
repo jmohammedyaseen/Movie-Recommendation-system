@@ -149,3 +149,10 @@ similarity = cosine_similarity(vectors)
 movie_name = input("\nEnter a movie name: ")
 
 recommend(movie_name)
+
+import joblib
+
+joblib.dump(movies, "movies.pkl")
+joblib.dump(similarity, "similarity.pkl")
+
+print("Movie data saved successfully!")
