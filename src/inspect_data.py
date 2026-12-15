@@ -4,6 +4,8 @@ from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from sklearn.metrics.pairwise import cosine_similarity
+
 path_way = Path(__file__).resolve().parents[1]
 
 movies = pd.read_csv(path_way/"data/movies.csv")
@@ -124,15 +126,76 @@ print(movies["overview"].head())
 
 
 movies["tags"] = (
-    movies["genres"].apply(lambda x: " ".join(x)) + " " +
-    movies["keywords"].apply(lambda x: " ".join(x)) + " " +
-    movies["cast"].apply(lambda x: " ".join(x)) + " " +
-    movies["crew"] + " " +
+    movies["genres"].apply(lambda x: " ".join(x))+" "+
+    movies["keywords"].apply(lambda X: " ".join(X))+" "+
+    movies["cast"].apply(lambda x : " ".join(x))+" "+
+    movies["crew"]+ " "+
     movies["overview"]
 )
 
-print(movies[["title", "tags"]].head(2))
 tfidf = TfidfVectorizer(
     max_features=5000,
     stop_words="english"
 )
+
+vectors = tfidf.fit_transform(movies["tags"])
+
+
+similarity = cosine_similarity(vectors)
+
+
+def recommend(movie):
+
+    movie = movie.strip().lower()
+
+    matching_movies = movies[
+        movies["title"].str.lower() == movie
+    ]
+
+    if matching_movies.empty:
+
+        matching_movies = movies[
+            movies["title"].str.lower().str.contains(movie, na=False)
+        ]
+
+        if matching_movies.empty:
+            print("Movie not found!")
+            return
+
+        print("Did you mean one of these movies?")
+
+        for title in matching_movies["title"].head(10):
+            print(title)
+
+        return
+
+    movie_index = matching_movies.index[0]
+
+    distances = similarity[movie_index]
+
+    movie_list = sorted(
+        list(enumerate(distances)),
+        reverse=True,
+        key=lambda x: x[1]
+    )
+
+    print("\nRecommended Movies:\n")
+
+    for i in movie_list[1:6]:
+        print(
+            movies.iloc[i[0]].title,
+            "--SIMILARITY--",
+            round(i[1], 3)
+        )
+
+
+recommend("Avatar")
+
+
+recommend("Avatar")
+
+recommend("The Dark Knight")
+
+print("\n\n")
+
+recommend("batman")
