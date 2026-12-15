@@ -144,58 +144,8 @@ vectors = tfidf.fit_transform(movies["tags"])
 similarity = cosine_similarity(vectors)
 
 
-def recommend(movie):
-
-    movie = movie.strip().lower()
-
-    matching_movies = movies[
-        movies["title"].str.lower() == movie
-    ]
-
-    if matching_movies.empty:
-
-        matching_movies = movies[
-            movies["title"].str.lower().str.contains(movie, na=False)
-        ]
-
-        if matching_movies.empty:
-            print("Movie not found!")
-            return
-
-        print("Did you mean one of these movies?")
-
-        for title in matching_movies["title"].head(10):
-            print(title)
-
-        return
-
-    movie_index = matching_movies.index[0]
-
-    distances = similarity[movie_index]
-
-    movie_list = sorted(
-        list(enumerate(distances)),
-        reverse=True,
-        key=lambda x: x[1]
-    )
-
-    print("\nRecommended Movies:\n")
-
-    for i in movie_list[1:6]:
-        print(
-            movies.iloc[i[0]].title,
-            "--SIMILARITY--",
-            round(i[1], 3)
-        )
 
 
-recommend("Avatar")
+movie_name = input("\nEnter a movie name: ")
 
-
-recommend("Avatar")
-
-recommend("The Dark Knight")
-
-print("\n\n")
-
-recommend("batman")
+recommend(movie_name)
