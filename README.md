@@ -1,21 +1,68 @@
 # 🎬 Movie Recommendation System
 
-A Content-Based Movie Recommendation System built using Python and Machine Learning. The project recommends movies based on similarities in their genres, keywords, cast, directors, and descriptions.
+A content-based Movie Recommendation System built using Python and Machine Learning. It recommends movies similar to a user's selected movie by analyzing genres, keywords, cast, director, and movie overviews.
 
-## 🎯 Project Objective
+The project also includes an interactive web application built with Streamlit.
 
-The goal is to build a system that recommends movies similar to a movie selected by the user.
+## 📌 Project Overview
+
+This project uses Natural Language Processing (NLP) techniques to understand movie content and identify similarities between movies.
+
+Users can select a movie from a dropdown menu and receive five similar movie recommendations, along with their ratings, release dates, and descriptions.
+
+## 🚀 Features
+
+- Content-based movie recommendations.
+- Interactive Streamlit web application.
+- Movie selection dropdown.
+- Five similar movie recommendations.
+- Movie ratings and release dates.
+- Movie descriptions and overviews.
+- Sidebar displaying dataset information.
+- Explanation of the recommendation process.
+
+## 📂 Dataset
+
+**TMDB 5000 Movie Dataset**
+
+The project uses two CSV files:
+
+- `movies.csv`
+- `credits.csv`
+
+The dataset contains information about movie titles, genres, keywords, cast, crew, ratings, release dates, and overviews.
+
+## 🧠 Machine Learning Techniques
+
+### 1. Data Preprocessing
+- Merged movie and credits datasets.
+- Extracted genres and keywords from JSON data.
+- Extracted directors and top cast members.
+- Handled missing movie overviews.
+- Combined movie information into a single text column called `tags`.
+
+### 2. TF-IDF Vectorization
+
+Used `TfidfVectorizer` to convert movie text into numerical vectors.
+
+### 3. Cosine Similarity
+
+Used cosine similarity to measure how similar movies are based on their content.
+
+### 4. Recommendation System
+
+The system calculates similarity scores, sorts movies by similarity, and returns the five most similar movies.
 
 ## 🛠️ Technologies Used
 
 - Python
 - Pandas
-- NumPy
 - Scikit-learn
-- TF-IDF Vectorization
-- Cosine Similarity
+- NumPy
+- Streamlit
+- Joblib
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
 013_movies_recommendation_system/
@@ -27,40 +74,77 @@ The goal is to build a system that recommends movies similar to a movie selected
 ├── src/
 │   └── inspect_data.py
 │
-├── notebooks/
-├── models/
-├── main.py
-├── requirements.txt
-└── README.md
+├── app.py
+├── movies.pkl
+├── similarity.pkl
+├── README.md
+└── .gitignore
 ```
 
-## 📊 Dataset
+## ⚙️ Installation and Setup
 
-The project uses the TMDB 5000 Movie Dataset, containing movie information such as:
+### 1. Clone the repository
 
-- Movie titles
-- Genres
-- Keywords
-- Cast
-- Crew
-- Movie overviews
+```bash
+git clone https://github.com/jmohammedyaseen/Movie-Recommendation-system.git
+```
 
-## ⚙️ Machine Learning Approach
+### 2. Navigate to the project folder
 
-1. Load and inspect the datasets.
-2. Clean and preprocess movie information.
-3. Extract genres, keywords, cast, and directors.
-4. Combine movie information into a single text feature.
-5. Convert text into numerical vectors using TF-IDF.
-6. Calculate movie similarities using Cosine Similarity.
-7. Recommend movies based on similarity scores.
+```bash
+cd Movie-Recommendation-system
+```
 
-## 🚀 Project Status
+### 3. Install dependencies
 
-Currently in development.
+```bash
+pip install pandas scikit-learn numpy streamlit joblib
+```
+
+### 4. Run the Streamlit application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
+
+## 📊 How It Works
+
+```text
+Movie Dataset
+      ↓
+Data Preprocessing
+      ↓
+Feature Extraction
+      ↓
+Text Tag Creation
+      ↓
+TF-IDF Vectorization
+      ↓
+Cosine Similarity
+      ↓
+Movie Recommendations
+      ↓
+Streamlit Web Application
+```
+
+## 🎯 Learning Outcomes
+
+Through this project, I learned:
+
+- Data cleaning and preprocessing using Pandas.
+- Working with JSON-formatted dataset columns.
+- Feature extraction and text processing.
+- TF-IDF vectorization.
+- Cosine similarity.
+- Content-based recommendation systems.
+- Saving and loading ML objects using Joblib.
+- Building interactive applications using Streamlit.
 
 ## 👨‍💻 Author
 
-Mohammed Yaseen
+**Mohammed Yaseen**
 
 GitHub: [@jmohammedyaseen](https://github.com/jmohammedyaseen)
+
